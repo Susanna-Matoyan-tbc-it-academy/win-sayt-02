@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria &amp; Artyom — Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Maria and Artyom">
+<meta name="theme-color" content="#1b1a16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./index.css">
+<script src="./index.js" defer></script>
+</head>
+<body>
+
+<!-- Прелоадер: два кольца рисуются и сходятся -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <svg viewBox="0 0 120 80" width="160" height="107">
+    <circle class="ring r1" cx="48" cy="40" r="26"/>
+    <circle class="ring r2" cx="72" cy="40" r="26"/>
+  </svg>
+  <p class="script">M &amp; A</p>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- Навигация -->
+<header class="nav" id="nav">
+  <a href="#hero" class="logo script">M &amp; A</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Main menu">
+    <a href="#greeting">Invitation</a>
+    <a href="#countdown">Countdown</a>
+    <a href="#venue">Venue</a>
+    <a href="#program">Program</a>
+    <a href="#dress">Dress code</a>
+    <a href="#gallery">Our story</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#contacts">Contacts</a>
+  </nav>
+</header>
+<button class="music" id="music" aria-pressed="false" aria-label="Toggle music">♪</button>
+<audio id="audio" loop preload="none" src="https://www.youtube.com/watch?v=WF4GcABLTsQ"></audio>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero dark" id="hero">
+  <div class="hero-in">
+    <p class="small up">Together with our families, we invite you</p>
+    <h1 class="names" aria-label="Maria and Artyom">
+      <span class="split" data-split>Maria</span>
+      <span class="and script">and</span>
+      <span class="split" data-split>Artyom</span>
+    </h1>
+    <div class="arch ph" data-speed="-0.04">
+      <img src="./photo-01.jpeg" alt="Maria and Artyom" onerror="this.remove()">
+      <svg class="arch-line" viewBox="0 0 200 280" preserveAspectRatio="none"><path class="draw" d="M6 280V100C6 40 50 6 100 6s94 34 94 94v180"/></svg>
+    </div>
+    <p class="date up">June 20, 2027</p>
+    <a href="#greeting" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+  </div>
+</section>
+
+<!-- 2. ПРИВЕТСТВИЕ -->
+<section class="paper torn-t" id="greeting">
+  <div class="wrap center">
+    <h2 class="script big reveal">Dear family and friends!</h2>
+    <svg class="rule" viewBox="0 0 120 12"><path class="draw" d="M0 6h50M70 6h50M60 1l5 5-5 5-5-5z"/></svg>
+    <p class="reveal">We invite you to share a very special day with us — the day we say “yes” to each other. Your presence will make it truly warm and happy.</p>
+    <p class="gold reveal">Sunday, June 20, 2027</p>
+  </div>
+</section>
+
+<!-- 3. ТАЙМЕР -->
+<section class="paper alt" id="countdown">
+  <div class="wrap center">
+    <h2 class="title reveal">Time left</h2>
+    <div class="timer reveal" id="timer" role="timer" aria-live="off">
+      <div class="unit"><span class="flip" data-u="d">000</span><small>days</small></div>
+      <i>:</i>
+      <div class="unit"><span class="flip" data-u="h">00</span><small>hours</small></div>
+      <i>:</i>
+      <div class="unit"><span class="flip" data-u="m">00</span><small>minutes</small></div>
+      <i>:</i>
+      <div class="unit"><span class="flip" data-u="s">00</span><small>seconds</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. МЕСТО -->
+<section class="olive torn-t torn-b" id="venue">
+  <div class="wrap center">
+    <h2 class="title reveal">Venue</h2>
+    <div class="frame reveal ph">
+      <img src="./restoran.jpeg" alt="Wedding venue" loading="lazy" onerror="this.remove()">
+    </div>
+    <p class="script big reveal">Villa Bellagio</p>
+    <p class="reveal">12 Garden Street, Moscow</p>
+    <p class="reveal">Guests arrive at 3:00 PM</p>
+    <a class="btn" href="https://maps.google.com/?q=12+Garden+Street+Moscow" target="_blank" rel="noopener">View on map</a>
+    <div class="map reveal">
+      <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=12+Garden+Street+Moscow&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ПРОГРАММА -->
+<section class="paper" id="program">
+  <div class="wrap">
+    <h2 class="script big center reveal">Wedding program</h2>
+    <ol class="timeline" id="timeline">
+      <span class="tl-line" id="tlLine"></span>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M9 4l-2 3h4z"/></svg></b><time>3:00 PM</time><span>Guest arrival</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><path d="M7 3l2 8a3 3 0 0 1-4 0zM17 3l2 8a3 3 0 0 1-4 0zM6 20h12M12 12v8"/></svg></b><time>3:30 PM</time><span>Welcome canapés</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M12 6v4M10 8h4"/></svg></b><time>4:00 PM</time><span>Ceremony</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1-3h6l1 3"/></svg></b><time>4:30 PM</time><span>Photo session</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><path d="M8 3v8M5 3v5a3 3 0 0 0 6 0V3M8 11v10M17 3c-3 2-3 8 0 9v9"/></svg></b><time>6:00 PM</time><span>Banquet dinner</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><path d="M5 20h14v-7H5zM7 13V9h10v4M12 9V5M12 3v1"/></svg></b><time>8:00 PM</time><span>Wedding cake</span></li>
+      <li class="reveal"><b class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c-4 4-4 12 0 16M12 4c4 4 4 12 0 16"/></svg></b><time>10:00 PM</time><span>End of the evening</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. ДРЕСС-КОД -->
+<section class="dark torn-t" id="dress">
+  <div class="wrap center">
+    <h2 class="title reveal">Dress code</h2>
+    <p class="reveal">We would love to see these shades in your outfit</p>
+    <div class="swatches">
+      <i style="--c:#e9e0cf" title="Ivory"></i><i style="--c:#b9bc9a" title="Sage"></i>
+      <i style="--c:#7b7d5c" title="Olive"></i><i style="--c:#b49a85" title="Mocha"></i><i style="--c:#2c2b22" title="Graphite"></i>
+    </div>
+    <p class="note reveal">Your presence is the most precious gift. If you wish to give something more, a contribution towards our honeymoon would be appreciated.</p>
+  </div>
+</section>
+
+<!-- 7. ГАЛЕРЕЯ -->
+<section class="paper torn-t" id="gallery">
+  <div class="wrap center">
+    <h2 class="script big reveal">Our story</h2>
+    <p class="reveal">We met one autumn day — and every day since has been a little brighter.</p>
+    <div class="grid">
+      <div class="g reveal ph"><img src="./photo2.jpeg" alt="Photo 1" loading="lazy" onerror="this.remove()"></div>
+      <div class="g reveal ph tall"><img src="./photo3.jpeg" alt="Photo 2" loading="lazy" onerror="this.remove()"></div>
+      <div class="g reveal ph"><img src="./photo4.jpeg" alt="Photo 3" loading="lazy" onerror="this.remove()"></div>
+      <div class="g reveal ph"><img src="./photo5.jpeg" alt="Photo 4" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. RSVP -->
+<section class="olive torn-t torn-b" id="rsvp">
+  <div class="wrap">
+    <h2 class="title center reveal">Guest RSVP</h2>
+    <p class="center reveal">Please confirm your attendance by <b>May 1, 2027</b></p>
+    <form class="form reveal" id="form" novalidate>
+      <label>Your name<input name="name" id="f-name" autocomplete="name" required placeholder="First and last name"><em class="err" data-for="f-name"></em></label>
+      <fieldset><legend>Will you attend?</legend>
+        <label class="radio"><input type="radio" name="come" value="yes" checked><span>Joyfully accept</span></label>
+        <label class="radio"><input type="radio" name="come" value="no"><span>Regretfully decline</span></label>
+      </fieldset>
+      <label>Number of guests<input type="number" name="count" id="f-count" min="1" max="6" value="1" inputmode="numeric"><em class="err" data-for="f-count"></em></label>
+      <label>Food and drink preferences<textarea name="wish" rows="3" placeholder="Allergies, vegetarian menu…"></textarea></label>
+      <button class="btn solid" type="submit">Send reply</button>
+    </form>
+    <div class="thanks" id="thanks" hidden><p class="script big">Thank you!</p><p>Your reply has been received. We can’t wait to celebrate with you.</p></div>
+  </div>
+</section>
+
+<!-- 9. КОНТАКТЫ + ФИНАЛ -->
+<section class="dark torn-t final" id="contacts">
+  <div class="wrap center">
+    <h2 class="title reveal">Contacts</h2>
+    <p class="reveal">If you have any questions, get in touch</p>
+    <p class="reveal"><a class="lnk" href="https://t.me/username" target="_blank" rel="noopener">Telegram</a></p>
+    <svg class="rule" viewBox="0 0 120 12"><path class="draw" d="M0 6h50M70 6h50M60 1l5 5-5 5-5-5z"/></svg>
+    <p class="script huge reveal">We can’t wait to see you!</p>
+    <p class="gold reveal">With love, Maria &amp; Artyom</p>
+  </div>
+</section>
+</main>
+
+
+</body>
+</html>
